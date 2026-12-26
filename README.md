@@ -1,9 +1,9 @@
-# 3D Snake Arena — Demo V0.1
+# 3D Snake Arena — Demo V0.2
 
 A mobile-friendly 3D snake arena prototype built with Three.js.
 
 ## Included in this demo
-- 3D cartoon-glossy snake and arena
+- 3D cartoon-glossy arena with upgraded cute snake characters: larger expressive heads, glossy eyes, a smile, and closely spaced smooth body pieces
 - Five simple AI opponents
 - Food collection, growth and score
 - Touch/drag steering and keyboard controls
@@ -22,7 +22,7 @@ Then open `http://localhost:8000`.
 4. Open the published Pages URL.
 
 ## Current limitations
-This is a single-player prototype with local AI opponents. Online matchmaking, private rooms, real-time multiplayer server, skin inventory and cloud leaderboard are not implemented in V0.1.
+This is a single-player prototype with local AI opponents. V0.2 focuses on snake character visuals and smoother body spacing; online multiplayer is not implemented. Online matchmaking, private rooms, real-time multiplayer server, skin inventory and cloud leaderboard are not implemented in V0.1.
 
 ## Dependency
 Three.js is loaded from jsDelivr CDN, so an internet connection is required.

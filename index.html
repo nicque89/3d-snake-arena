@@ -1,47 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#081525">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>3D Snake Arena — Demo V0.1</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071525"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>3D Snake Arena</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="game"></div>
-<div id="hud">
-  <div class="brand">SNAKE <span>ARENA</span><small>DEMO V0.2</small></div>
-  <div class="stats"><div><small>SCORE</small><b id="score">0</b></div><div><small>LENGTH</small><b id="length">5</b></div><div><small>BEST</small><b id="best">0</b></div></div>
-  <button id="pause" aria-label="Pause">Ⅱ</button>
+<div id="rotate"><div class="rotate-card">↻<b>ROTATE YOUR DEVICE</b><small>Snake Arena is designed for landscape play</small></div></div>
+<div id="hud" class="hidden">
+ <div class="brand">SNAKE <span>ARENA</span><small id="phase">ARCADE MODE</small></div>
+ <div class="stats"><div><small>SCORE</small><b id="score">0</b></div><div><small>LENGTH</small><b id="length">6</b></div><div><small>BEST</small><b id="best">0</b></div></div>
+ <div class="hud-right"><div id="eventTimer">NEXT BOSS 01:00</div><button id="pause">Ⅱ</button></div>
 </div>
-<div id="start" class="overlay">
-  <div class="panel">
-    <div class="eyebrow">3D CARTOON GLOSSY</div>
-    <h1>SNAKE <span>ARENA</span></h1>
-    <p>Eat glowing orbs. Grow longer. Avoid other snakes!</p>
-    <div class="preview"><span class="orb"></span><span class="orb blue"></span><span class="orb pink"></span></div>
-    <button id="play" class="primary">PLAY DEMO</button>
-    <small>Single player prototype · AI opponents</small>
-  </div>
+<div id="menu" class="overlay">
+ <div class="menu-panel">
+  <div class="eyebrow">3D CARTOON GLOSSY ARCADE</div><h1>SNAKE <span>ARENA</span></h1>
+  <p>Grow. Power up. Survive the Boss Event.</p>
+  <div class="menu-snake"><span>🐍</span><i>✦</i><i>✦</i><i>✦</i></div>
+  <button id="solo" class="primary">PLAY SOLO ARCADE</button>
+  <div class="menu-row"><button id="online" class="secondary">ONLINE BATTLE</button><button id="private" class="secondary">PRIVATE ROOM</button></div>
+  <div class="menu-row"><button id="skins" class="secondary">SNAKE SKINS</button><button id="settings" class="secondary">SETTINGS</button></div>
+  <small>DEMO V0.3 · SOLO + AI PROTOTYPE</small>
+ </div>
 </div>
-<div id="gameover" class="overlay hidden">
-  <div class="panel">
-    <div class="eyebrow">ROUND COMPLETE</div><h1>GAME OVER</h1>
-    <p>Your score: <b id="finalScore">0</b></p>
-    <button id="retry" class="primary">PLAY AGAIN</button>
-  </div>
+<div id="settingsPanel" class="overlay hidden"><div class="panel">
+ <div class="eyebrow">GAME OPTIONS</div><h2>SETTINGS</h2>
+ <label for="sens">Touch sensitivity <b id="sensValue">55%</b></label><input id="sens" type="range" min="10" max="100" step="5" value="55">
+ <p class="small-note">Higher sensitivity turns faster. Setting is saved on this device.</p>
+ <button id="settingsBack" class="primary">BACK</button>
+ </div></div>
+<div id="skinsPanel" class="overlay hidden"><div class="panel">
+ <div class="eyebrow">CUSTOMIZATION</div><h2>SNAKE SKINS</h2><div class="skin-options"><button data-skin="mint" class="skin selected">MINT</button><button data-skin="blue" class="skin">ICE BLUE</button><button data-skin="pink" class="skin">PINK</button><button data-skin="gold" class="skin">GOLD</button></div>
+ <p class="small-note">Demo skins are visual previews. Unlock progression is planned.</p><button id="skinsBack" class="primary">BACK</button>
+ </div></div>
+<div id="notice" class="notice hidden"></div>
+<div id="pausePanel" class="overlay hidden"><div class="panel"><div class="eyebrow">TAKE A BREATHER</div><h2>PAUSED</h2><button id="resume" class="primary">RESUME</button><button id="toMenu" class="secondary wide">MAIN MENU</button></div></div>
+<div id="gameover" class="overlay hidden"><div class="panel"><div class="eyebrow">ROUND COMPLETE</div><h2>GAME OVER</h2><p>Score <b id="finalScore">0</b></p><button id="retry" class="primary">PLAY AGAIN</button><button id="gameMenu" class="secondary wide">MAIN MENU</button></div></div>
+<div id="bossBanner" class="boss-banner hidden">⚠ BOSS INCOMING — GIFT DROP!</div>
+<div id="controls" class="hidden">
+ <div id="joystick"><div id="stick"></div></div>
+ <div class="action-stack"><div id="powerStatus">NO POWER-UP</div><button id="fire">🔥<small>FIRE SHOT</small></button></div>
 </div>
-<div id="paused" class="overlay hidden">
-  <div class="panel"><div class="eyebrow">TAKE A BREATHER</div><h1>PAUSED</h1><button id="resume" class="primary">RESUME</button></div>
-</div>
-<div id="hint">Drag anywhere to steer · Eat the glowing orbs</div>
-<div id="controls">
-  <button data-dir="up" aria-label="Up">▲</button>
-  <div><button data-dir="left" aria-label="Left">◀</button><button data-dir="down" aria-label="Down">▼</button><button data-dir="right" aria-label="Right">▶</button></div>
-</div>
-<script type="module" src="game.js"></script>
-</body>
-</html>
+<div id="hint" class="hidden">DRAG JOYSTICK TO STEER · FIRE SHOT ONLY HITS SNAKE HEADS</div>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script><script type="module" src="game.js"></script>
+</body></html>

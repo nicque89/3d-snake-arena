@@ -1,28 +1,25 @@
-# 3D Snake Arena — Demo V0.2
+# 3D Snake Arena — Demo V0.3
 
-A mobile-friendly 3D snake arena prototype built with Three.js.
+## Included
+- Main menu with Solo Arcade, Online Battle and Private Room entries
+- Solo arcade prototype with AI snakes
+- Landscape-first layout and portrait rotate prompt
+- PWA manifest set to standalone + landscape, app icon and service worker
+- Adjustable touch sensitivity
+- Virtual joystick and FIRE SHOT action button
+- FIRE SHOT only hits regular snake heads; body/tail shots do not register
+- Four collectible power-ups: Fire Shot, Shield, Speed Boost, Food Magnet (visual pickup/status; only Fire Shot has an active projectile mechanic in this prototype)
+- Timed boss event, giant fantasy serpent boss that cannot be shot, gift drops and boss retreat
+- Local score/best score
 
-## Included in this demo
-- 3D cartoon-glossy arena with upgraded cute snake characters: larger expressive heads, glossy eyes, a smile, and closely spaced smooth body pieces
-- Five simple AI opponents
-- Food collection, growth and score
-- Touch/drag steering and keyboard controls
-- Pause, restart and local best score
-- PWA manifest
+## Publish
+Upload all files and folders in this ZIP to the root of `nicque89/3d-snake-arena`, replacing older files, then commit to `main`. GitHub Pages should publish from `main` / root.
 
-## Run locally
-Serve this folder from a local HTTP server (ES modules do not run reliably from `file://`):
-`python -m http.server 8000`
-Then open `http://localhost:8000`.
+Live URL: https://nicque89.github.io/3d-snake-arena/
 
-## Publish with GitHub Pages
-1. Create a public GitHub repository named `3d-snake-arena`.
-2. Upload all files and folders from this ZIP to the repository root.
-3. In Settings → Pages, select Deploy from a branch → `main` → `/ (root)`.
-4. Open the published Pages URL.
-
-## Current limitations
-This is a single-player prototype with local AI opponents. V0.2 focuses on snake character visuals and smoother body spacing; online multiplayer is not implemented. Online matchmaking, private rooms, real-time multiplayer server, skin inventory and cloud leaderboard are not implemented in V0.1.
-
-## Dependency
-Three.js is loaded from jsDelivr CDN, so an internet connection is required.
+## Important prototype limits
+- Online Battle and Private Room are menu placeholders; no online multiplayer server exists yet.
+- PWA landscape orientation is requested in the manifest. iOS may not enforce orientation lock; rotate the phone manually. Add to Home Screen and open from its icon for standalone presentation.
+- Three.js loads from jsDelivr CDN, so an internet connection is needed.
+- Power-up types are collectible; Shield, Speed Boost and Food Magnet are currently pickup/status prototypes and need full gameplay effects in a later update.
+- Boss event timing is shortened for demo testing: the first boss appears after 60 seconds of normal play; the boss retreats after about 28 seconds.

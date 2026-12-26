@@ -1,9 +1,19 @@
 {
-  "name": "3D Snake Arena Demo",
+  "name": "3D Snake Arena",
   "short_name": "Snake Arena",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#081525",
-  "theme_color": "#081525",
-  "icons": []
+  "orientation": "landscape",
+  "background_color": "#071525",
+  "theme_color": "#071525",
+  "description": "3D glossy snake arcade arena demo",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
